@@ -1712,7 +1712,7 @@ function renderKPI(){
 
   set('kr-reply-pct',replyPct!==null?replyPct.toFixed(2)+'%':'無每日資料');
   // per-account detail line
-  const detailParts=ACCTS.map((a,i)=>{const v=acctAvgs[i];return v!=null?`${a}:${v.toFixed(2)}%`:null;}).filter(Boolean);
+  const detailParts=ACCTS.map(a=>{const v=acctAvg(week,a);return v!=null?`${a}:${v.toFixed(2)}%`:null;}).filter(Boolean);
   set('kr-reply-detail',detailParts.length>0?detailParts.join('  '):'—');
   set('kr-reply-ach',replyPct!==null?(replyPct/100*100).toFixed(1)+'%':'—');
   pill('kr-reply-raw',r.s1);
