@@ -184,6 +184,8 @@ button:active{transform:scale(.98);}
 .acc-B{background:#E8F0FB;color:#1a4a8a;}
 .acc-C{background:#FFF3E0;color:#8a4a00;}
 .acc-D{background:#F3E8FF;color:#5a1a8a;}
+.acc-E{background:#FDE8EF;color:#8a1a4a;}
+.acc-F{background:#FFF9C4;color:#7a6500;}
 .acc-G{background:#E0F7F4;color:#0a5c52;}
 
 /* ── Account row in daily input ── */
@@ -191,7 +193,7 @@ button:active{transform:scale(.98);}
 .acct-row .rate-preview{font-size:15px;font-weight:500;color:#185FA5;padding-bottom:4px;}
 
 /* ── Summary boxes ── */
-.sum-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1rem;}
+.sum-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:1rem;}
 .sum-box{background:#f5f4f0;border-radius:10px;padding:.85rem 1rem;}
 .sum-box .val{font-size:22px;font-weight:500;margin-bottom:3px;}
 .sum-box .lbl{font-size:12px;color:#888780;}
@@ -280,7 +282,7 @@ tr:last-child td{border-bottom:none;}
 ══════════════════════════════ -->
 <div class="page active" id="page-reply">
   <h1 class="page-title">訊息回覆率</h1>
-  <p class="page-sub">每天從蝦皮報表輸入五個帳號的回覆率（%），系統計算本週五帳平均</p>
+  <p class="page-sub">每天從蝦皮報表輸入七個帳號的回覆率（%），系統計算本週七帳平均</p>
 
   <p class="sec">新增今日回覆率</p>
   <div class="card">
@@ -293,26 +295,30 @@ tr:last-child td{border-bottom:none;}
     <div style="font-size:11px;color:#888780;margin-bottom:10px;">直接輸入蝦皮報表的回覆率 %，不需要計算</div>
     <div style="display:grid;grid-template-columns:50px 1fr;gap:4px 8px;align-items:center;margin-bottom:4px;">
       <div></div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;">
         <div style="text-align:center;"><span class="acct-badge acc-A" style="margin:0;">帳號 A</span></div>
         <div style="text-align:center;"><span class="acct-badge acc-B" style="margin:0;">帳號 B</span></div>
         <div style="text-align:center;"><span class="acct-badge acc-C" style="margin:0;">帳號 C</span></div>
         <div style="text-align:center;"><span class="acct-badge acc-D" style="margin:0;">帳號 D</span></div>
+        <div style="text-align:center;"><span class="acct-badge acc-E" style="margin:0;">帳號 E</span></div>
+        <div style="text-align:center;"><span class="acct-badge acc-F" style="margin:0;">帳號 F</span></div>
         <div style="text-align:center;"><span class="acct-badge acc-G" style="margin:0;">帳號 G</span></div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:50px 1fr;gap:8px;align-items:center;margin-bottom:10px;">
       <div style="font-size:12px;color:#6b6b66;">回覆率%</div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;">
         <input type="number" id="rr-A" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
         <input type="number" id="rr-B" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
         <input type="number" id="rr-C" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
         <input type="number" id="rr-D" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
+        <input type="number" id="rr-E" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
+        <input type="number" id="rr-F" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
         <input type="number" id="rr-G" min="0" max="100" step="0.1" placeholder="%" oninput="updateReplyPreview()">
       </div>
     </div>
     <div style="padding:8px 12px;background:#f5f4f0;border-radius:8px;font-size:13px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem;">
-      <span style="color:#6b6b66;">今日五帳平均：</span>
+      <span style="color:#6b6b66;">今日七帳平均：</span>
       <span id="prev-reply-avg" style="font-size:16px;font-weight:500;color:#185FA5;">—</span>
     </div>
     <button class="bp" onclick="saveReplyRecord()">儲存今日回覆率 →</button>
@@ -332,10 +338,12 @@ tr:last-child td{border-bottom:none;}
     <div class="sum-box"><div class="val" id="sum-rB">—</div><div class="lbl">帳號B 週平均</div></div>
     <div class="sum-box"><div class="val" id="sum-rC">—</div><div class="lbl">帳號C 週平均</div></div>
     <div class="sum-box"><div class="val" id="sum-rD">—</div><div class="lbl">帳號D 週平均</div></div>
+    <div class="sum-box"><div class="val" id="sum-rE">—</div><div class="lbl">帳號E 週平均</div></div>
+    <div class="sum-box"><div class="val" id="sum-rF">—</div><div class="lbl">帳號F 週平均</div></div>
     <div class="sum-box"><div class="val" id="sum-rG">—</div><div class="lbl">帳號G 週平均</div></div>
   </div>
   <div style="margin-bottom:1rem;padding:10px 14px;background:#fff;border:.5px solid rgba(0,0,0,.11);border-radius:10px;">
-    <span style="font-size:12px;color:#888780;">五帳週平均回覆率：</span>
+    <span style="font-size:12px;color:#888780;">七帳週平均回覆率：</span>
     <span id="sum-reply-avg" style="font-size:20px;font-weight:500;color:#185FA5;">—</span>
   </div>
 
@@ -344,8 +352,8 @@ tr:last-child td{border-bottom:none;}
       <thead>
         <tr>
           <th>日期</th>
-          <th>帳號 A</th><th>帳號 B</th><th>帳號 C</th><th>帳號 D</th><th>帳號 G</th>
-          <th>五帳平均</th>
+          <th>帳號 A</th><th>帳號 B</th><th>帳號 C</th><th>帳號 D</th><th>帳號 E</th><th>帳號 F</th><th>帳號 G</th>
+          <th>七帳平均</th>
           <th></th>
         </tr>
       </thead>
@@ -360,7 +368,7 @@ tr:last-child td{border-bottom:none;}
 ══════════════════════════════ -->
 <div class="page" id="page-order">
   <h1 class="page-title">回覆轉單率</h1>
-  <p class="page-sub">每天輸入五個帳號的已回覆訊息數及買家數，系統計算轉單率；銷售額純記錄</p>
+  <p class="page-sub">每天輸入七個帳號的已回覆訊息數及買家數，系統計算轉單率；銷售額純記錄</p>
 
   <p class="sec">新增今日數據</p>
   <div class="card">
@@ -372,53 +380,63 @@ tr:last-child td{border-bottom:none;}
     </div>
 
     <!-- 帳號標題列 -->
-    <div style="display:grid;grid-template-columns:80px repeat(5,1fr);gap:8px;margin-bottom:6px;align-items:center;">
+    <div style="display:grid;grid-template-columns:80px repeat(7,1fr);gap:8px;margin-bottom:6px;align-items:center;">
       <div></div>
       <div style="text-align:center;"><span class="acct-badge acc-A" style="margin:0;">帳號 A</span></div>
       <div style="text-align:center;"><span class="acct-badge acc-B" style="margin:0;">帳號 B</span></div>
       <div style="text-align:center;"><span class="acct-badge acc-C" style="margin:0;">帳號 C</span></div>
       <div style="text-align:center;"><span class="acct-badge acc-D" style="margin:0;">帳號 D</span></div>
+      <div style="text-align:center;"><span class="acct-badge acc-E" style="margin:0;">帳號 E</span></div>
+      <div style="text-align:center;"><span class="acct-badge acc-F" style="margin:0;">帳號 F</span></div>
       <div style="text-align:center;"><span class="acct-badge acc-G" style="margin:0;">帳號 G</span></div>
     </div>
     <!-- 已回覆訊息數 -->
-    <div style="display:grid;grid-template-columns:80px repeat(5,1fr);gap:8px;margin-bottom:8px;align-items:center;">
+    <div style="display:grid;grid-template-columns:80px repeat(7,1fr);gap:8px;margin-bottom:8px;align-items:center;">
       <div style="font-size:11px;color:#6b6b66;line-height:1.4;">已回覆<br>訊息數（則）</div>
       <input type="number" id="d-repA" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
       <input type="number" id="d-repB" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
       <input type="number" id="d-repC" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
       <input type="number" id="d-repD" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
+      <input type="number" id="d-repE" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
+      <input type="number" id="d-repF" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
       <input type="number" id="d-repG" min="0" step="1" placeholder="則" oninput="updateOrderPreview()">
     </div>
     <!-- 買家數 -->
-    <div style="display:grid;grid-template-columns:80px repeat(5,1fr);gap:8px;margin-bottom:8px;align-items:center;">
+    <div style="display:grid;grid-template-columns:80px repeat(7,1fr);gap:8px;margin-bottom:8px;align-items:center;">
       <div style="font-size:11px;color:#6b6b66;">買家數（人）</div>
       <input type="number" id="d-buyA" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
       <input type="number" id="d-buyB" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
       <input type="number" id="d-buyC" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
       <input type="number" id="d-buyD" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
+      <input type="number" id="d-buyE" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
+      <input type="number" id="d-buyF" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
       <input type="number" id="d-buyG" min="0" step="1" placeholder="人" oninput="updateOrderPreview()">
     </div>
     <!-- 即時轉單率 -->
-    <div style="display:grid;grid-template-columns:80px repeat(5,1fr);gap:8px;margin-bottom:8px;align-items:center;">
+    <div style="display:grid;grid-template-columns:80px repeat(7,1fr);gap:8px;margin-bottom:8px;align-items:center;">
       <div style="font-size:11px;color:#6b6b66;">轉單率</div>
       <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orA">—</div>
       <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orB">—</div>
       <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orC">—</div>
       <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orD">—</div>
+      <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orE">—</div>
+      <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orF">—</div>
       <div style="text-align:center;font-size:14px;font-weight:500;color:#185FA5;" id="prev-orG">—</div>
     </div>
     <!-- 銷售額 -->
-    <div style="display:grid;grid-template-columns:80px repeat(5,1fr);gap:8px;margin-bottom:8px;align-items:center;">
+    <div style="display:grid;grid-template-columns:80px repeat(7,1fr);gap:8px;margin-bottom:8px;align-items:center;">
       <div style="font-size:11px;color:#6b6b66;">銷售額（元）<br><span style="color:#aaa;">記錄用</span></div>
       <input type="number" id="d-salA" min="0" step="1" placeholder="元">
       <input type="number" id="d-salB" min="0" step="1" placeholder="元">
       <input type="number" id="d-salC" min="0" step="1" placeholder="元">
       <input type="number" id="d-salD" min="0" step="1" placeholder="元">
+      <input type="number" id="d-salE" min="0" step="1" placeholder="元">
+      <input type="number" id="d-salF" min="0" step="1" placeholder="元">
       <input type="number" id="d-salG" min="0" step="1" placeholder="元">
     </div>
 
     <div style="padding:8px 12px;background:#f5f4f0;border-radius:8px;font-size:13px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:1.25rem;">
-      <span style="color:#6b6b66;">今日五帳加總轉單率：</span>
+      <span style="color:#6b6b66;">今日七帳加總轉單率：</span>
       <span id="prev-order-total" style="font-size:16px;font-weight:500;color:#185FA5;">—</span>
     </div>
     <button class="bp" onclick="saveOrderRecord()">儲存今日轉單率 →</button>
@@ -454,12 +472,16 @@ tr:last-child td{border-bottom:none;}
           <th colspan="3" style="text-align:center;border-bottom:.5px solid rgba(0,0,0,.06);">帳號 B</th>
           <th colspan="3" style="text-align:center;border-bottom:.5px solid rgba(0,0,0,.06);">帳號 C</th>
           <th colspan="3" style="text-align:center;border-bottom:.5px solid rgba(0,0,0,.06);">帳號 D</th>
+          <th colspan="3" style="text-align:center;border-bottom:.5px solid rgba(0,0,0,.06);">帳號 E</th>
+          <th colspan="3" style="text-align:center;border-bottom:.5px solid rgba(0,0,0,.06);">帳號 F</th>
           <th colspan="3" style="text-align:center;border-bottom:.5px solid rgba(0,0,0,.06);">帳號 G</th>
-          <th rowspan="2">五帳轉單率</th>
+          <th rowspan="2">七帳轉單率</th>
           <th rowspan="2">總銷售額</th>
           <th rowspan="2"></th>
         </tr>
         <tr>
+          <th>回覆數</th><th>買家數</th><th>轉單率</th>
+          <th>回覆數</th><th>買家數</th><th>轉單率</th>
           <th>回覆數</th><th>買家數</th><th>轉單率</th>
           <th>回覆數</th><th>買家數</th><th>轉單率</th>
           <th>回覆數</th><th>買家數</th><th>轉單率</th>
@@ -478,7 +500,7 @@ tr:last-child td{border-bottom:none;}
 ══════════════════════════════ -->
 <div class="page" id="page-satisfy">
   <h1 class="page-title">服務滿意度</h1>
-  <p class="page-sub">輸入五個蝦皮帳號的評價星數，系統計算各帳滿意度及五帳加權總平均</p>
+  <p class="page-sub">輸入七個蝦皮帳號的評價星數，系統計算各帳滿意度及七帳加權總平均</p>
 
   <!-- 週次切換 -->
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
@@ -502,6 +524,8 @@ tr:last-child td{border-bottom:none;}
           <th><span class="acct-badge acc-B" style="margin:0;">帳號 B</span></th>
           <th><span class="acct-badge acc-C" style="margin:0;">帳號 C</span></th>
           <th><span class="acct-badge acc-D" style="margin:0;">帳號 D</span></th>
+          <th><span class="acct-badge acc-E" style="margin:0;">帳號 E</span></th>
+          <th><span class="acct-badge acc-F" style="margin:0;">帳號 F</span></th>
           <th><span class="acct-badge acc-G" style="margin:0;">帳號 G</span></th>
         </tr>
       </thead>
@@ -512,6 +536,8 @@ tr:last-child td{border-bottom:none;}
           <td><input type="number" id="sB1" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sC1" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sD1" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
+          <td><input type="number" id="sE1" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
+          <td><input type="number" id="sF1" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sG1" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
         </tr>
         <tr>
@@ -520,6 +546,8 @@ tr:last-child td{border-bottom:none;}
           <td><input type="number" id="sB2" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sC2" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sD2" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
+          <td><input type="number" id="sE2" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
+          <td><input type="number" id="sF2" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sG2" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
         </tr>
         <tr>
@@ -528,6 +556,8 @@ tr:last-child td{border-bottom:none;}
           <td><input type="number" id="sB3" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sC3" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sD3" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
+          <td><input type="number" id="sE3" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
+          <td><input type="number" id="sF3" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
           <td><input type="number" id="sG3" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;"></td>
         </tr>
         <tr style="background:#f9fdf5;">
@@ -536,6 +566,8 @@ tr:last-child td{border-bottom:none;}
           <td><input type="number" id="sB4" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
           <td><input type="number" id="sC4" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
           <td><input type="number" id="sD4" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
+          <td><input type="number" id="sE4" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
+          <td><input type="number" id="sF4" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
           <td><input type="number" id="sG4" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
         </tr>
         <tr style="background:#f9fdf5;">
@@ -544,6 +576,8 @@ tr:last-child td{border-bottom:none;}
           <td><input type="number" id="sB5" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
           <td><input type="number" id="sC5" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
           <td><input type="number" id="sD5" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
+          <td><input type="number" id="sE5" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
+          <td><input type="number" id="sF5" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
           <td><input type="number" id="sG5" min="0" step="1" placeholder="0" oninput="calcSat()" style="width:100%;border-color:rgba(59,109,17,0.3);"></td>
         </tr>
         <tr style="background:#f5f4f0;">
@@ -552,6 +586,8 @@ tr:last-child td{border-bottom:none;}
           <td style="font-weight:500;"><span id="sB-total">0</span> 則</td>
           <td style="font-weight:500;"><span id="sC-total">0</span> 則</td>
           <td style="font-weight:500;"><span id="sD-total">0</span> 則</td>
+          <td style="font-weight:500;"><span id="sE-total">0</span> 則</td>
+          <td style="font-weight:500;"><span id="sF-total">0</span> 則</td>
           <td style="font-weight:500;"><span id="sG-total">0</span> 則</td>
         </tr>
         <tr style="background:#f5f4f0;">
@@ -560,18 +596,20 @@ tr:last-child td{border-bottom:none;}
           <td><span class="sat-pct" id="sB-pct" style="font-size:15px;">—</span></td>
           <td><span class="sat-pct" id="sC-pct" style="font-size:15px;">—</span></td>
           <td><span class="sat-pct" id="sD-pct" style="font-size:15px;">—</span></td>
+          <td><span class="sat-pct" id="sE-pct" style="font-size:15px;">—</span></td>
+          <td><span class="sat-pct" id="sF-pct" style="font-size:15px;">—</span></td>
           <td><span class="sat-pct" id="sG-pct" style="font-size:15px;">—</span></td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- 五帳總平均 -->
+  <!-- 七帳總平均 -->
   <div class="sat-total-card">
     <div>
-      <div style="font-size:13px;color:#6b6b66;margin-bottom:4px;">五帳加權總平均滿意度</div>
+      <div style="font-size:13px;color:#6b6b66;margin-bottom:4px;">七帳加權總平均滿意度</div>
       <div class="sat-total-num" id="sat-overall">—</div>
-      <div style="font-size:12px;color:#888780;margin-top:4px;">計算方式：(五帳 4★+5★ 總數) ÷ 五帳總評價數</div>
+      <div style="font-size:12px;color:#888780;margin-top:4px;">計算方式：(七帳 4★+5★ 總數) ÷ 七帳總評價數</div>
       <div style="font-size:11px;color:#aaa;margin-top:2px;">總評價數：<span id="sat-grand-total">0</span> 則｜正面評價：<span id="sat-grand-pos">0</span> 則</div>
     </div>
     <div style="text-align:right;">
@@ -616,7 +654,7 @@ tr:last-child td{border-bottom:none;}
       <div class="kpi-card">
         <div class="name">訊息回覆率</div>
         <div class="meta">目標 100%｜每少1%扣1分｜權重15分</div>
-        <div class="krow"><span>五帳週平均回覆率</span><span id="kr-reply-pct" style="font-weight:500">—</span></div>
+        <div class="krow"><span>七帳週平均回覆率</span><span id="kr-reply-pct" style="font-weight:500">—</span></div>
         <div style="font-size:11px;color:#aaa;margin:4px 0 4px 0;" id="kr-reply-detail">—</div>
         <div class="krow"><span>達成率（目標 100%）</span><span id="kr-reply-ach" style="font-weight:500">—</span></div>
         <div class="krow"><span>原始分</span><span id="kr-reply-raw" class="pill pn">—</span></div>
@@ -625,7 +663,7 @@ tr:last-child td{border-bottom:none;}
       <div class="kpi-card">
         <div class="name">服務滿意度</div>
         <div class="meta">目標 99%｜每少2%扣5分｜權重15分</div>
-        <div class="krow"><span>五帳加權滿意度</span><span id="kr-sat-pct" style="font-weight:500">—</span></div>
+        <div class="krow"><span>七帳加權滿意度</span><span id="kr-sat-pct" style="font-weight:500">—</span></div>
         <div class="krow" style="margin-top:4px;"><span>達成率（目標 99%）</span><span id="kr-sat-ach" style="font-weight:500">—</span></div>
         <div class="krow"><span>原始分</span><span id="kr-sat-raw" class="pill pn">—</span></div>
         <div class="krow"><span>加權分（×15%）</span><span id="kr-sat-w" style="font-weight:500;color:#185FA5">—</span></div>
@@ -727,7 +765,7 @@ tr:last-child td{border-bottom:none;}
     <div class="kpi-grid" style="margin-bottom:1.5rem;">
       <div class="kpi-card">
         <div class="name">訊息回覆率</div>
-        <div class="meta">目標 100%｜五帳每週平均再平均</div>
+        <div class="meta">目標 100%｜七帳每週平均再平均</div>
         <div class="krow"><span>期間平均回覆率</span><span id="q-reply-pct" style="font-weight:500">—</span></div>
         <div class="krow" style="margin-top:4px;"><span>達成率（目標 100%）</span><span id="q-reply-ach" style="font-weight:500">—</span></div>
         <div class="krow"><span>原始分（參考）</span><span id="q-reply-raw" class="pill pn">—</span></div>
@@ -784,7 +822,7 @@ tr:last-child td{border-bottom:none;}
         <thead>
           <tr>
             <th>日期</th>
-            <th>五帳平均回覆率</th>
+            <th>七帳平均回覆率</th>
             <th>轉單率</th>
           </tr>
         </thead>
@@ -844,7 +882,7 @@ tr:last-child td{border-bottom:none;}
 
     <!-- 區間摘要 -->
     <div style="margin-top:1.5rem;padding:1rem 1.25rem;background:#fff;border:.5px solid rgba(0,0,0,.11);border-radius:12px;">
-      <p class="sec" style="margin-bottom:8px;">五帳合計</p>
+      <p class="sec" style="margin-bottom:8px;">七帳合計</p>
       <div style="font-size:12px;color:#888780;line-height:1.7;" id="p-summary">—</div>
     </div>
   </div>
@@ -1073,7 +1111,7 @@ const LD   = () => window._dailyCache || [];
 const LH   = () => window._histCache  || [];
 const LSat = () => window._satCache;
 
-const ACCTS = ['A','B','C','D','G'];
+const ACCTS = ['A','B','C','D','E','F','G'];
 
 // ══════ 國定假日工具 ══════
 // 內建台灣國定假日清單(含補假調整),2025-2026
@@ -1205,10 +1243,11 @@ function updateReplyPreview(){
 async function saveReplyRecord(){
   const date=document.getElementById('d-date').value;
   if(!date){alert('請選擇日期');return;}
-  const rrA=getVal('rr-A'),rrB=getVal('rr-B'),rrC=getVal('rr-C'),rrD=getVal('rr-D'),rrG=getVal('rr-G');
-  if(rrA===null&&rrB===null&&rrC===null&&rrD===null&&rrG===null){alert('請至少輸入一個帳號的回覆率');return;}
-  const existing=window._dailyCache.find(r=>r.date===date)||{date,repA:0,repB:0,repC:0,repD:0,repG:0,buyA:0,buyB:0,buyC:0,buyD:0,buyG:0,salA:0,salB:0,salC:0,salD:0,salG:0};
-  const rec={...existing,date,rrA,rrB,rrC,rrD,rrG};
+  const rrVals={};ACCTS.forEach(a=>{rrVals['rr'+a]=getVal('rr-'+a);});
+  if(ACCTS.every(a=>rrVals['rr'+a]===null)){alert('請至少輸入一個帳號的回覆率');return;}
+  const blank={date};ACCTS.forEach(a=>{blank['rep'+a]=0;blank['buy'+a]=0;blank['sal'+a]=0;});
+  const existing=window._dailyCache.find(r=>r.date===date)||blank;
+  const rec={...existing,date,...rrVals};
   showSaving(true);
   await window.fbSetDaily(rec);
   await window.loadAllData();
@@ -1219,7 +1258,7 @@ async function saveReplyRecord(){
   const sun=new Date(mon); sun.setDate(mon.getDate()+6);
   console.log('顯示週範圍:', toStr(mon), '~', toStr(sun));
   console.log('輸入的日期:', date, '在範圍內?', date>=toStr(mon)&&date<=toStr(sun));
-  ['rr-A','rr-B','rr-C','rr-D','rr-G'].forEach(id=>document.getElementById(id).value='');
+  ACCTS.map(a=>'rr-'+a).forEach(id=>document.getElementById(id).value='');
   document.getElementById('prev-reply-avg').textContent='—';
   renderReply();
 }
@@ -1229,8 +1268,9 @@ async function deleteReplyRecord(date){
   const r=window._dailyCache.find(rec=>rec.date===date);
   if(!r)return;
   showSaving(true);
-  if((r.repA||0)+(r.repB||0)+(r.repC||0)+(r.repD||0)+(r.repG||0)>0){
-    await window.fbSetDaily({...r,rrA:null,rrB:null,rrC:null,rrD:null,rrG:null});
+  if(ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0)>0){
+    const nulled={};ACCTS.forEach(a=>{nulled['rr'+a]=null;});
+    await window.fbSetDaily({...r,...nulled});
   } else {
     await window.fbDeleteDaily(date);
   }
@@ -1285,17 +1325,16 @@ function updateOrderPreview(){
 async function saveOrderRecord(){
   const date=document.getElementById('d-date2').value;
   if(!date){alert('請選擇日期');return;}
-  const repA=getVal('d-repA')||0,repB=getVal('d-repB')||0,repC=getVal('d-repC')||0,repD=getVal('d-repD')||0,repG=getVal('d-repG')||0;
-  const buyA=getVal('d-buyA')||0,buyB=getVal('d-buyB')||0,buyC=getVal('d-buyC')||0,buyD=getVal('d-buyD')||0,buyG=getVal('d-buyG')||0;
-  const salA=getVal('d-salA')||0,salB=getVal('d-salB')||0,salC=getVal('d-salC')||0,salD=getVal('d-salD')||0,salG=getVal('d-salG')||0;
-  if((repA+repB+repC+repD+repG)===0&&(salA+salB+salC+salD+salG)===0){alert('請至少輸入一個帳號的數字');return;}
-  const existing=window._dailyCache.find(r=>r.date===date)||{date,rrA:null,rrB:null,rrC:null,rrD:null,rrG:null};
-  const rec={...existing,date,repA,repB,repC,repD,repG,buyA,buyB,buyC,buyD,buyG,salA,salB,salC,salD,salG};
+  const nums={};ACCTS.forEach(a=>{nums['rep'+a]=getVal('d-rep'+a)||0;nums['buy'+a]=getVal('d-buy'+a)||0;nums['sal'+a]=getVal('d-sal'+a)||0;});
+  if(ACCTS.every(a=>nums['rep'+a]===0&&nums['sal'+a]===0)){alert('請至少輸入一個帳號的數字');return;}
+  const blankRR={date};ACCTS.forEach(a=>{blankRR['rr'+a]=null;});
+  const existing=window._dailyCache.find(r=>r.date===date)||blankRR;
+  const rec={...existing,date,...nums};
   showSaving(true);
   await window.fbSetDaily(rec);
   await window.loadAllData();
   showSaving(false);
-  ['d-repA','d-repB','d-repC','d-repD','d-repG','d-buyA','d-buyB','d-buyC','d-buyD','d-buyG','d-salA','d-salB','d-salC','d-salD','d-salG'].forEach(id=>document.getElementById(id).value='');
+  ACCTS.flatMap(a=>['d-rep'+a,'d-buy'+a,'d-sal'+a]).forEach(id=>document.getElementById(id).value='');
   document.getElementById('prev-order-total').textContent='—';
   ACCTS.forEach(a=>document.getElementById('prev-or'+a).textContent='—');
   renderOrder();
@@ -1306,8 +1345,9 @@ async function deleteOrderRecord(date){
   const r=window._dailyCache.find(rec=>rec.date===date);
   if(!r)return;
   showSaving(true);
-  if(r.rrA!==null||r.rrB!==null||r.rrC!==null||r.rrD!==null){
-    await window.fbSetDaily({...r,repA:0,repB:0,repC:0,repD:0,buyA:0,buyB:0,buyC:0,buyD:0,salA:0,salB:0,salC:0,salD:0});
+  if(ACCTS.some(a=>r['rr'+a]!==null&&r['rr'+a]!==undefined)){
+    const zeroed={};ACCTS.forEach(a=>{zeroed['rep'+a]=0;zeroed['buy'+a]=0;zeroed['sal'+a]=0;});
+    await window.fbSetDaily({...r,...zeroed});
   } else {
     await window.fbDeleteDaily(date);
   }
@@ -1586,7 +1626,7 @@ function renderSatDelta(currentByAcct){
     ${acctHtml}
     <div style="margin-top:12px;padding:10px 12px;background:#f5f4f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <div>
-        <span style="font-size:12px;color:#6b6b66;">本週新增五帳總評價：</span>
+        <span style="font-size:12px;color:#6b6b66;">本週新增七帳總評價：</span>
         <span style="font-weight:500;">${totalAddAll} 則</span>
         <span style="font-size:11px;color:#aaa;margin-left:6px;">（4★+5★：${totalPosAdd} 則）</span>
       </div>
@@ -1697,8 +1737,8 @@ function renderKPI(){
   const replyPct=acctAvgs.length>0?(acctAvgs.reduce((s,v)=>s+v,0)/acctAvgs.length):null;
 
   // order rate
-  const totRep=week.reduce((s,r)=>s+(r.repA||0)+(r.repB||0)+(r.repC||0)+(r.repD||0),0);
-  const totBuy=week.reduce((s,r)=>s+(r.buyA||0)+(r.buyB||0)+(r.buyC||0)+(r.buyD||0),0);
+  const totRep=week.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0),0);
+  const totBuy=week.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['buy'+a]||0),0),0);
   const orderPct=totRep>0?totBuy/totRep*100:null;
 
   // satisfaction from inputs
@@ -1761,8 +1801,8 @@ async function saveWeeklyKPI(){
     return vals.length>0?(vals.reduce((s,v)=>s+v,0)/vals.length):null;
   }).filter(v=>v!==null);
   const replyPct=acctAvgs.length>0?(acctAvgs.reduce((s,v)=>s+v,0)/acctAvgs.length):null;
-  const totRep=week.reduce((s,r)=>s+(r.repA||0)+(r.repB||0)+(r.repC||0)+(r.repD||0),0);
-  const totBuy=week.reduce((s,r)=>s+(r.buyA||0)+(r.buyB||0)+(r.buyC||0)+(r.buyD||0),0);
+  const totRep=week.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0),0);
+  const totBuy=week.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['buy'+a]||0),0),0);
   const orderPct=totRep>0?totBuy/totRep*100:null;
   const satPct=getSatOverallPct();
   const tp=parseFloat(document.getElementById('kpi-total-ppl').value);
@@ -1799,8 +1839,8 @@ function calcWeekdayOrderPctForWeek(monStr){
   const dailyAll = (window._dailyCache || []).filter(r => r.date>=monStr && r.date<=sunStr);
   const dailyWD = dailyAll.filter(r => !isHoliday(r.date));
   if(dailyWD.length===0) return null;
-  const totRep = dailyWD.reduce((s,r)=>s+(r.repA||0)+(r.repB||0)+(r.repC||0)+(r.repD||0),0);
-  const totBuy = dailyWD.reduce((s,r)=>s+(r.buyA||0)+(r.buyB||0)+(r.buyC||0)+(r.buyD||0),0);
+  const totRep = dailyWD.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0),0);
+  const totBuy = dailyWD.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['buy'+a]||0),0),0);
   if(totRep===0) return null;
   return +(totBuy/totRep*100).toFixed(2);
 }
@@ -2785,12 +2825,12 @@ function renderQuarter(){
   else {
     tEmpty.style.display='none';
     tbody.innerHTML = dailySorted.map(r => {
-      // 五帳當日平均回覆率
+      // 七帳當日平均回覆率
       const dayReplies = ACCTS.map(a => r['rr'+a]).filter(v => v!==null && v!==undefined);
       const dReply = dayReplies.length>0 ? dayReplies.reduce((s,v)=>s+v,0)/dayReplies.length : null;
       // 當日轉單率
-      const dTotRep = (r.repA||0)+(r.repB||0)+(r.repC||0)+(r.repD||0);
-      const dTotBuy = (r.buyA||0)+(r.buyB||0)+(r.buyC||0)+(r.buyD||0);
+      const dTotRep = ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0);
+      const dTotBuy = ACCTS.reduce((t,a)=>t+(r['buy'+a]||0),0);
       const dOrder  = dTotRep>0 ? dTotBuy/dTotRep*100 : null;
       // 顯示星期幾
       const d = new Date(r.date+'T00:00:00');
@@ -2944,7 +2984,7 @@ function renderPlatform(){
   if(!hasAny) return;
 
   // ── 各帳號計算 ──
-  const acctNames = {A:'帳號 A', B:'帳號 B', C:'帳號 C', D:'帳號 D', G:'帳號 G'};
+  const acctNames = {A:'帳號 A', B:'帳號 B', C:'帳號 C', D:'帳號 D', E:'帳號 E', F:'帳號 F', G:'帳號 G'};
   const cardsHtml = ACCTS.map(a => {
     // 回覆率(該帳號區間內每日平均)
     const replyVals = daily.map(r=>r['rr'+a]).filter(v=>v!==null && v!==undefined);
@@ -2984,12 +3024,12 @@ function renderPlatform(){
   // ── 區間摘要 ──
   const allReply = daily.flatMap(r => ACCTS.map(a=>r['rr'+a])).filter(v=>v!==null && v!==undefined);
   const replyAll = allReply.length>0 ? (allReply.reduce((s,v)=>s+v,0)/allReply.length) : null;
-  const allRep = daily.reduce((s,r)=>s+(r.repA||0)+(r.repB||0)+(r.repC||0)+(r.repD||0),0);
-  const allBuy = daily.reduce((s,r)=>s+(r.buyA||0)+(r.buyB||0)+(r.buyC||0)+(r.buyD||0),0);
-  const allSal = daily.reduce((s,r)=>s+(r.salA||0)+(r.salB||0)+(r.salC||0)+(r.salD||0),0);
+  const allRep = daily.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0),0);
+  const allBuy = daily.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['buy'+a]||0),0),0);
+  const allSal = daily.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['sal'+a]||0),0),0);
   const allOrder = allRep>0 ? allBuy/allRep*100 : null;
 
-  // 五帳合計滿意度(差值合計)
+  // 七帳合計滿意度(差值合計)
   let totalNew=0, totalPos=0, allCumTotal=0, allCumPos=0;
   ACCTS.forEach(a=>{
     const s = calcPlatformSat(a, start, end);
@@ -3018,10 +3058,10 @@ function renderPlatform(){
   }
 
   document.getElementById('p-summary').innerHTML = `
-    <div>五帳平均回覆率：<b style="color:#1a1a18;">${replyAll!==null?replyAll.toFixed(2)+'%':'—'}</b></div>
-    <div>五帳合計轉單率：<b style="color:#1a1a18;">${allOrder!==null?allOrder.toFixed(2)+'%':'—'}</b>（總回覆 ${allRep} 則，總買家 ${allBuy} 人）</div>
-    <div>五帳合計銷售額：<b style="color:#1a1a18;">${allSal>0?'$'+allSal.toLocaleString():'—'}</b></div>
-    <div>五帳合計滿意度：<b style="color:#1a1a18;">${satAllPct!==null?satAllPct.toFixed(2)+'%':'—'}</b>${satAllNote?'<span style="color:#aaa;">'+satAllNote+'</span>':''}</div>
+    <div>七帳平均回覆率：<b style="color:#1a1a18;">${replyAll!==null?replyAll.toFixed(2)+'%':'—'}</b></div>
+    <div>七帳合計轉單率：<b style="color:#1a1a18;">${allOrder!==null?allOrder.toFixed(2)+'%':'—'}</b>（總回覆 ${allRep} 則，總買家 ${allBuy} 人）</div>
+    <div>七帳合計銷售額：<b style="color:#1a1a18;">${allSal>0?'$'+allSal.toLocaleString():'—'}</b></div>
+    <div>七帳合計滿意度：<b style="color:#1a1a18;">${satAllPct!==null?satAllPct.toFixed(2)+'%':'—'}</b>${satAllNote?'<span style="color:#aaa;">'+satAllNote+'</span>':''}</div>
   `;
 }
 
