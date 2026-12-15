@@ -1685,10 +1685,7 @@ function renderKPI(){
   const week=getWeekDataByMon(monStr);
 
   // reply rate: average of per-account averages
-  const acctAvgs=ACCTS.map(a=>{
-    const vals=week.map(r=>r['rr'+a]).filter(v=>v!==null);
-    return vals.length>0?(vals.reduce((s,v)=>s+v,0)/vals.length):null;
-  }).filter(v=>v!==null);
+  const acctAvgs=ACCTS.map(a=>acctAvg(week,a)).filter(v=>v!==null);
   const replyPct=acctAvgs.length>0?(acctAvgs.reduce((s,v)=>s+v,0)/acctAvgs.length):null;
 
   // order rate
@@ -1751,10 +1748,7 @@ async function saveWeeklyKPI(){
   const monStr=document.getElementById('kpi-week-sel').value;
   if(!monStr){alert('請選擇週次');return;}
   const week=getWeekDataByMon(monStr);
-  const acctAvgs=ACCTS.map(a=>{
-    const vals=week.map(r=>r['rr'+a]).filter(v=>v!==null);
-    return vals.length>0?(vals.reduce((s,v)=>s+v,0)/vals.length):null;
-  }).filter(v=>v!==null);
+  const acctAvgs=ACCTS.map(a=>acctAvg(week,a)).filter(v=>v!==null);
   const replyPct=acctAvgs.length>0?(acctAvgs.reduce((s,v)=>s+v,0)/acctAvgs.length):null;
   const totRep=week.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['rep'+a]||0),0),0);
   const totBuy=week.reduce((s,r)=>s+ACCTS.reduce((t,a)=>t+(r['buy'+a]||0),0),0);
